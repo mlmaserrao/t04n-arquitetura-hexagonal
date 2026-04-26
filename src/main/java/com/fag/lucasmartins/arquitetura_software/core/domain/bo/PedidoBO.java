@@ -1,93 +1,72 @@
 package com.fag.lucasmartins.arquitetura_software.core.domain.bo;
 
 import com.fag.lucasmartins.arquitetura_software.core.domain.exceptions.DomainException;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+
 public class PedidoBO {
 
-    private UUID id;
+  private UUID id;
 
-    private PessoaBO pessoa;
+  private PessoaBO pessoa;
 
-    private String cep;
+  private String cep;
 
-    private List<PedidoProdutoBO> itens = new ArrayList<>();
+  private List<PedidoProdutoBO> itens = new ArrayList<>();
 
-    private double valorTotal;
+  private double valorTotal;
 
-    public void validarCamposObrigatorios() {
-        if (this.pessoa == null) {
-            throw new DomainException("Pessoa é obrigatória no pedido");
-        }
-        if (this.cep == null || this.cep.trim().isEmpty()) {
-            throw new DomainException("CEP de entrega é obrigatório");
-        }
-        if (this.itens == null || this.itens.isEmpty()) {
-            throw new DomainException("Pedido deve possuir ao menos um item");
-        }
+  public void validarCamposObrigatorios() {
+    if (this.pessoa == null) {
+      throw new DomainException("Pessoa é obrigatória no pedido");
     }
-
-    public void normalizarCep() {
-        if (this.cep != null) {
-            this.cep = this.cep.replaceAll("[^0-9]", "");
-        }
+    if (this.cep == null || this.cep.trim().isEmpty()) {
+      throw new DomainException("CEP de entrega é obrigatório");
     }
-
-    public void validarCep() {
-        if (this.cep == null || this.cep.length() != 8) {
-            throw new DomainException("CEP deve conter 8 dígitos");
-        }
+    if (this.itens == null || this.itens.isEmpty()) {
+      throw new DomainException("Pedido deve possuir ao menos um item");
     }
+  }
 
-    public void calcularValorTotal() {
-        double total = 0.0;
-        for (PedidoProdutoBO item : itens) {
-            total += item.getSubtotal();
-        }
-        this.valorTotal = total;
+  public void normalizarCep() {
+    if (this.cep != null) {
+      this.cep = this.cep.replaceAll("[^0-9]", "");
     }
+  }
 
-    public UUID getId() {
-        return id;
+  public void validarCep() {
+    if (this.cep == null || this.cep.length() != 8) {
+      throw new DomainException("CEP deve conter 8 dígitos");
     }
+  }
 
-    public void setId(UUID id) {
-        this.id = id;
+  public void calcularValorTotal() {
+    double total = 0.0;
+    for (PedidoProdutoBO item : itens) {
+      total += item.getSubtotal();
     }
+    this.valorTotal = total;
+  }
 
-    public PessoaBO getPessoa() {
-        return pessoa;
-    }
+  public UUID getId() { return id; }
 
-    public void setPessoa(PessoaBO pessoa) {
-        this.pessoa = pessoa;
-    }
+  public void setId(UUID id) { this.id = id; }
 
-    public String getCep() {
-        return cep;
-    }
+  public PessoaBO getPessoa() { return pessoa; }
 
-    public void setCep(String cep) {
-        this.cep = cep;
-    }
+  public void setPessoa(PessoaBO pessoa) { this.pessoa = pessoa; }
 
-    public List<PedidoProdutoBO> getItens() {
-        return itens;
-    }
+  public String getCep() { return cep; }
 
-    public void setItens(List<PedidoProdutoBO> itens) {
-        this.itens = itens;
-    }
+  public void setCep(String cep) { this.cep = cep; }
 
-    public double getValorTotal() {
-        return valorTotal;
-    }
+  public List<PedidoProdutoBO> getItens() { return itens; }
 
-    public void setValorTotal(double valorTotal) {
-        this.valorTotal = valorTotal;
-    }
+  public void setItens(List<PedidoProdutoBO> itens) { this.itens = itens; }
 
+  public double getValorTotal() { return valorTotal; }
+
+  public void setValorTotal(double valorTotal) { this.valorTotal = valorTotal; }
 }

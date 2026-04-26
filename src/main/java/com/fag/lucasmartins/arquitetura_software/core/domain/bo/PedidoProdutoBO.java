@@ -1,59 +1,41 @@
+
 package com.fag.lucasmartins.arquitetura_software.core.domain.bo;
 
 import com.fag.lucasmartins.arquitetura_software.core.domain.exceptions.DomainException;
 
 public class PedidoProdutoBO {
 
-    private Integer id;
+  private Integer id;
+  private int quantidade;
+  private double subtotal;
+  private ProdutoBO produto;
 
-    private int quantidade;
-
-    private double subtotal;
-
-    private ProdutoBO produto;
-
-    public void validar() {
-        if (produto == null) {
-            throw new DomainException("Produto é obrigatório no item do pedido");
-        }
-        if (quantidade <= 0) {
-            throw new DomainException("Quantidade do item deve ser pelo menos 1");
-        }
+  public void validar() {
+    if (produto == null) {
+      throw new DomainException("Produto é obrigatório no item do pedido");
     }
-
-    public void calcularSubtotal() {
-        this.subtotal = this.produto.getPreco() * this.quantidade;
+    if (quantidade <= 0) {
+      throw new DomainException("Quantidade do item deve ser pelo menos 1");
     }
+  }
 
-    public Integer getId() {
-        return id;
-    }
+  public void calcularSubtotal() {
+    this.subtotal = this.produto.getPreco() * this.quantidade;
+  }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+  public Integer getId() { return id; }
 
-    public int getQuantidade() {
-        return quantidade;
-    }
+  public void setId(Integer id) { this.id = id; }
 
-    public void setQuantidade(int quantidade) {
-        this.quantidade = quantidade;
-    }
+  public int getQuantidade() { return quantidade; }
 
-    public double getSubtotal() {
-        return subtotal;
-    }
+  public void setQuantidade(int quantidade) { this.quantidade = quantidade; }
 
-    public void setSubtotal(double subtotal) {
-        this.subtotal = subtotal;
-    }
+  public double getSubtotal() { return subtotal; }
 
-    public ProdutoBO getProduto() {
-        return produto;
-    }
+  public void setSubtotal(double subtotal) { this.subtotal = subtotal; }
 
-    public void setProduto(ProdutoBO produto) {
-        this.produto = produto;
-    }
+  public ProdutoBO getProduto() { return produto; }
+
+  public void setProduto(ProdutoBO produto) { this.produto = produto; }
 }
