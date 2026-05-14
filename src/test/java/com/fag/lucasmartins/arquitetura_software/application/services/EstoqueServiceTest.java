@@ -25,13 +25,13 @@ class EstoqueServiceTest {
   }
 
   @Test
-  void adicinarEstoque_deveSomarESalvar() {
+  void adicionarEstoque_deveSomarESalvar() {
     ProdutoBO produto = new ProdutoBO();
     produto.setId(10);
     produto.setEstoque(5);
     when(produtoRepositoryPort.encontrarPorId(10)).thenReturn(produto);
 
-    service.adicinarEstoque(new AdicionarEstoqueCommand(10, 7));
+    service.adicionarEstoque(new AdicionarEstoqueCommand(10, 7));
 
     verify(produtoRepositoryPort).salvar(argThat(p -> p.getEstoque() == 12));
   }

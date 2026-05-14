@@ -17,7 +17,7 @@ public class EstoqueService implements EstoqueServicePort {
     }
 
     @Override
-    public void adicinarEstoque(AdicionarEstoqueCommand command) {
+    public void adicionarEstoque(AdicionarEstoqueCommand command) {
         final ProdutoBO produtoBO = produtoRepositoryPort.encontrarPorId(command.getProdutoId());
 
         produtoBO.adicionarEstoque(command.getQuantidade());

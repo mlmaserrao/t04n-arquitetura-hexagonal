@@ -9,7 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
-
 @Component
 public class SqsPedidoAdapter {
 
@@ -22,35 +21,21 @@ public class SqsPedidoAdapter {
     this.pedidoServicePort = pedidoServicePort;
   }
 
-  @SqsListener("${queue.order-events}")
-  public void listen(PedidoDTO dto) {
+  @SqsListener(value = "${aws.sqs.queue.order.events}")
+  public void receberMensagem(PedidoDTO dto) {
     try {
-      if (dto == null) {
-        log.error("Mensagem recebida é nula");
-        return;
-      }
+      log.info("Evento de pedido recebido para o cliente {}",
+               dto.getCustomerId());
 
-      log.info("Mensagem recebida para cliente {}", dto.getIdCliente());
+      final PedidoBO bo = PedidoDTOMapper.toBO(dto);
+      pedidoServicePort.criarPedido(bo);
 
-      if (dto.getIdCliente() == null) {
-        log.error("Mensagem inválida: idCliente é null");
-        return;
-      }
-
-      if (dto.getItensPedido() == null || dto.getItensPedido().isEmpty()) {
-        log.error("Mensagem inválida: itensPedido vazio");
-        return;
-      }
-
-      PedidoBO pedidoBO = PedidoDTOMapper.toBO(dto);
-      pedidoServicePort.criarPedido(pedidoBO);
-
-      log.info("Pedido processado com sucesso para cliente {}",
-               dto.getIdCliente());
-
+      log.info("Pedido processado com sucesso para o cliente {}",
+               dto.getCustomerId());
     } catch (Exception e) {
-      log.error("Erro ao processar pedido para cliente {}",
-                dto != null ? dto.getIdCliente() : "desconhecido", e);
+      log.error("Erro ao processar pedido para o cliente {}",
+                dto.getCustomerId(), e);
+      throw e;
     }
   }
 }
