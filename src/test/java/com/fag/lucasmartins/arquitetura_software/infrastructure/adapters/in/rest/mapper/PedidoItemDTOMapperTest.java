@@ -1,12 +1,12 @@
 package com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.mapper;
 
-import com.fag.lucasmartins.arquitetura_software.core.domain.bo.PedidoProdutoBO;
-import com.fag.lucasmartins.arquitetura_software.core.domain.bo.ProdutoBO;
-import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.dto.PedidoProdutoDTO;
-import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.dto.ProdutoDTO;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import com.fag.lucasmartins.arquitetura_software.core.domain.bo.PedidoProdutoBO;
+import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.dto.PedidoProdutoDTO;
+import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.rest.dto.ProdutoDTO;
 
 class PedidoItemDTOMapperTest {
 

@@ -20,7 +20,7 @@ public class SaidaEstoqueSqsAdapter {
         this.estoqueServicePort = estoqueServicePort;
     }
 
-    @SqsListener(value = "${aws.sqs.queue.saida-estoque}")
+    @SqsListener(value = "${aws.sqs.queue.saida.estoque}")
     public void receberMensagem(SaidaEstoqueEventDTO evento) {
         try {
             log.info("Evento de saida de estoque recebido para o produto {}", evento.getProdutoId());
@@ -30,7 +30,7 @@ public class SaidaEstoqueSqsAdapter {
 
             log.info("Saida de estoque processada para o produto {}", evento.getProdutoId());
         } catch (Exception e) {
-            log.error("Erro ao processar o evento de saido do estoque para o produto {}", evento.getProdutoId(), e);
+            log.error("Erro ao processar o evento de saida do estoque para o produto {}", evento.getProdutoId(), e);
             throw e;
         }
     }

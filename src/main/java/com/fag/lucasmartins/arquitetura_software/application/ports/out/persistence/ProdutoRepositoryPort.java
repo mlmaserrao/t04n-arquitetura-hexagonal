@@ -1,9 +1,8 @@
 package com.fag.lucasmartins.arquitetura_software.application.ports.out.persistence;
 
-import com.fag.lucasmartins.arquitetura_software.core.domain.bo.ProdutoBO;
-
 import java.util.List;
-import java.util.Optional;
+
+import com.fag.lucasmartins.arquitetura_software.core.domain.bo.ProdutoBO;
 
 public interface ProdutoRepositoryPort {
 
